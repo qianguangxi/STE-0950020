@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1097</width>
+    <height>797</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1000</width>
+    <height>700</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>宠物项圈自检软件</string>
+  </property>
+  <property name="styleSheet">
+   <string>QMainWindow {
+    background-color: #f5f5f5;
+}
+
+QGroupBox {
+    font-weight: bold;
+    border: 2px solid #cccccc;
+    border-radius: 5px;
+    margin-top: 1ex;
+    padding-top: 10px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 5px 0 5px;
+}
+
+QPushButton {
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    text-align: center;
+    font-size: 12px;
+    border-radius: 4px;
+}
+
+QPushButton:hover {
+    background-color: #45a049;
+}
+
+QPushButton:pressed {
+    background-color: #3d8b40;
+}
+
+QPushButton:disabled {
+    background-color: #cccccc;
+    color: #666666;
+}
+
+QLineEdit {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 4px;
+    background-color: white;
+}
+
+QComboBox {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 4px;
+    background-color: white;
+}
+
+QTextEdit {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+}
+
+QProgressBar {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-align: center;
+}
+
+QProgressBar::chunk {
+    background-color: #4CAF50;
+    border-radius: 3px;
+}
+
+QLabel {
+    color: #333333;
+}
+
+QTabWidget::pane {
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+}
+
+QTabBar::tab {
+    background-color: #e0e0e0;
+    border: 1px solid #cccccc;
+    padding: 8px 16px;
+    margin-right: 2px;
+}
+
+QTabBar::tab:selected {
+    background-color: white;
+    border-bottom: 1px solid white;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout">
+    <item>
+     <widget class="QSplitter" name="splitter">
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
+      </property>
+      <widget class="QWidget" name="control_panel">
+       <property name="maximumSize">
+        <size>
+         <width>350</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="control_layout">
+        <item>
+         <widget class="QGroupBox" name="serial_group">
+          <property name="title">
+           <string>串口设置</string>
+          </property>
+          <layout class="QGridLayout" name="serial_layout">
+           <item row="0" column="0">
+            <widget class="QLabel" name="port_label">
+             <property name="text">
+              <string>串口号:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QComboBox" name="port_combo">
+             <property name="editable">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="baudrate_label">
+             <property name="text">
+              <string>波特率:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QComboBox" name="baudrate_combo">
+             <item>
+              <property name="text">
+               <string>9600</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>115200</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>38400</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>19200</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QPushButton" name="connect_btn">
+             <property name="text">
+              <string>连接</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QPushButton" name="disconnect_btn">
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+             <property name="text">
+              <string>断开</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="check_group">
+          <property name="title">
+           <string>自检控制</string>
+          </property>
+          <layout class="QVBoxLayout" name="check_layout">
+           <item>
+            <widget class="QPushButton" name="start_all_btn">
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+             <property name="text">
+              <string>开始全部自检</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="stop_btn">
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+             <property name="text">
+              <string>停止检测</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="progress_group">
+          <property name="title">
+           <string>检测进度</string>
+          </property>
+          <layout class="QVBoxLayout" name="progress_layout">
+           <item>
+            <widget class="QProgressBar" name="progress_bar">
+             <property name="value">
+              <number>0</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="status_label">
+             <property name="text">
+              <string>状态: 未连接</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="statistics_group">
+          <property name="title">
+           <string>数据统计</string>
+          </property>
+          <layout class="QGridLayout" name="statistics_layout">
+           <item row="0" column="0">
+            <widget class="QLabel" name="pass_count_label">
+             <property name="text">
+              <string>成功:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLabel" name="pass_count_value">
+             <property name="styleSheet">
+              <string>color: green; font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>0</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="fail_count_label">
+             <property name="text">
+              <string>失败:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLabel" name="fail_count_value">
+             <property name="styleSheet">
+              <string>color: red; font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>0</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="total_count_label">
+             <property name="text">
+              <string>总数:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLabel" name="total_count_value">
+             <property name="styleSheet">
+              <string>color: blue; font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>0</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="pass_rate_label">
+             <property name="text">
+              <string>通过率:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLabel" name="pass_rate_value">
+             <property name="styleSheet">
+              <string>color: purple; font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>0%</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="result_status_group">
+          <property name="title">
+           <string>测试结果</string>
+          </property>
+          <layout class="QVBoxLayout" name="result_status_layout">
+           <item>
+            <widget class="QLabel" name="overall_result_label">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>50</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string>QLabel {
+    background-color: #f0f0f0;
+    border: 2px solid #cccccc;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #666666;
+}</string>
+             </property>
+             <property name="text">
+              <string>等待测试</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="verticalSpacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="result_panel">
+       <layout class="QVBoxLayout" name="result_layout">
+        <item>
+         <widget class="QTabWidget" name="tab_widget">
+          <property name="currentIndex">
+           <number>1</number>
+          </property>
+          <widget class="QWidget" name="result_tab">
+           <attribute name="title">
+            <string>检测结果</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="result_tab_layout">
+            <item>
+             <widget class="QGroupBox" name="mac_group">
+              <property name="title">
+               <string>MAC地址检测</string>
+              </property>
+              <layout class="QGridLayout" name="mac_layout">
+               <item row="0" column="0">
+                <widget class="QLabel" name="mac_label">
+                 <property name="text">
+                  <string>MAC地址:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="mac_value">
+                 <property name="readOnly">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="2">
+                <widget class="QLabel" name="mac_status">
+                 <property name="text">
+                  <string>未检测</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="mac_server_label">
+                 <property name="text">
+                  <string>服务器验证:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1" colspan="2">
+                <widget class="QLabel" name="mac_server_status">
+                 <property name="text">
+                  <string>未验证</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="firmware_group">
+              <property name="title">
+               <string>固件版本检测</string>
+              </property>
+              <layout class="QGridLayout" name="firmware_layout">
+               <item row="0" column="0">
+                <widget class="QLabel" name="firmware_label">
+                 <property name="text">
+                  <string>固件版本:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="firmware_value">
+                 <property name="readOnly">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="2">
+                <widget class="QLabel" name="firmware_status">
+                 <property name="text">
+                  <string>未检测</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="gyro_group">
+              <property name="title">
+               <string>陀螺仪检测</string>
+              </property>
+              <layout class="QGridLayout" name="gyro_layout">
+               <item row="0" column="0">
+                <widget class="QLabel" name="gyro_x_label">
+                 <property name="text">
+                  <string>X轴校准:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="gyro_x_value">
+                 <property name="readOnly">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="gyro_y_label">
+                 <property name="text">
+                  <string>Y轴校准:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLineEdit" name="gyro_y_value">
+                 <property name="readOnly">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="gyro_z_label">
+                 <property name="text">
+                  <string>Z轴校准:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QLineEdit" name="gyro_z_value">
+                 <property name="readOnly">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="2" rowspan="3">
+                <widget class="QLabel" name="gyro_status">
+                 <property name="text">
+                  <string>未检测</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="mic_group">
+              <property name="title">
+               <string>麦克风检测</string>
+              </property>
+              <layout class="QGridLayout" name="mic_layout">
+               <item row="0" column="0">
+                <widget class="QLabel" name="mic_label">
+                 <property name="text">
+                  <string>采集状态:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="mic_value">
+                 <property name="readOnly">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="2">
+                <widget class="QLabel" name="mic_status">
+                 <property name="text">
+                  <string>未检测</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="current_group">
+              <property name="title">
+               <string>电流检测</string>
+              </property>
+              <layout class="QGridLayout" name="current_layout">
+               <item row="0" column="0">
+                <widget class="QLabel" name="charge_current_label">
+                 <property name="text">
+                  <string>充电电流:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="charge_current">
+                 <property name="readOnly">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="2">
+                <widget class="QLabel" name="charge_current_unit">
+                 <property name="text">
+                  <string>mA</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="sleep_current_label">
+                 <property name="text">
+                  <string>低功耗电流:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLineEdit" name="sleep_current">
+                 <property name="readOnly">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="2">
+                <widget class="QLabel" name="sleep_current_unit">
+                 <property name="text">
+                  <string>mA</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="work_current_label">
+                 <property name="text">
+                  <string>工作电流:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QLineEdit" name="work_current">
+                 <property name="readOnly">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="2">
+                <widget class="QLabel" name="work_current_unit">
+                 <property name="text">
+                  <string>mA</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="3" rowspan="3">
+                <widget class="QLabel" name="current_status">
+                 <property name="text">
+                  <string>未检测</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="rgb_group">
+              <property name="title">
+               <string>RGB灯检测</string>
+              </property>
+              <layout class="QGridLayout" name="rgb_layout">
+               <item row="0" column="0">
+                <widget class="QLabel" name="red_label">
+                 <property name="text">
+                  <string>红灯:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLabel" name="red_status">
+                 <property name="text">
+                  <string>未检测</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="2">
+                <widget class="QLabel" name="green_label">
+                 <property name="text">
+                  <string>绿灯:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="3">
+                <widget class="QLabel" name="green_status">
+                 <property name="text">
+                  <string>未检测</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="blue_label">
+                 <property name="text">
+                  <string>蓝灯:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLabel" name="blue_status">
+                 <property name="text">
+                  <string>未检测</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="2" colspan="2">
+                <widget class="QLabel" name="rgb_status">
+                 <property name="text">
+                  <string>未检测</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="log_tab">
+           <attribute name="title">
+            <string>测试记录流</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="log_tab_layout">
+            <item>
+             <layout class="QHBoxLayout" name="log_control_layout">
+              <item>
+               <widget class="QPushButton" name="clear_log_btn">
+                <property name="text">
+                 <string>清楚日志</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="save_log_btn">
+                <property name="text">
+                 <string>保存日志</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="horizontalSpacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>40</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QTextEdit" name="log_text">
+              <property name="font">
+               <font>
+                <family>Consolas</family>
+                <pointsize>9</pointsize>
+               </font>
+              </property>
+              <property name="readOnly">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>baudrate_combo</sender>
+   <signal>currentTextChanged(QString)</signal>
+   <receiver>baudrate_combo</receiver>
+   <slot>setCurrentText(QString)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>272</x>
+     <y>108</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>272</x>
+     <y>108</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>
